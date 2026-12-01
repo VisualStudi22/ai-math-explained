@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How we work | AI Math, Explained</title>
+<meta name="description" content="The format, the four checks, and who writes the entries.">
+<meta property="og:title" content="How we work | AI Math, Explained">
+<meta property="og:description" content="The format, the four checks, and who writes the entries.">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400..700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="page">
+<header class="masthead"><a class="home" href="index.html">AI Math, Explained</a></header>
+<article><h1 class="entry-title">How we work</h1>
+<h2 id="why-this-exists">Why this exists</h2>
+<p>AI systems now produce proofs faster than people can read them, and announcements often say more than the proofs do. Each entry here takes one result and answers four questions: what exactly was proved, how it was checked, what is still unchecked, and why the idea works.</p>
+<h2 id="the-format">The format</h2>
+<p>Every entry has the same sections, in the same order:</p>
+<ol>
+<li><strong>The problem</strong>: the statement, with a small example.</li>
+<li><strong>History and why it matters</strong>: who worked on it before, and what follows from it.</li>
+<li><strong>What was proved, by whom</strong>: the claim as the authors state it, and who did what, people and AI systems.</li>
+<li><strong>Verification status</strong>: what we checked ourselves and what we could not.</li>
+<li><strong>The proof idea</strong>: the argument in plain language, at the level the sources support.</li>
+<li><strong>The short proof</strong>: a complete proof in a few lines when one exists. When the core of a result is long, complete proofs of the short steps around it, labelled as such.</li>
+<li><strong>Links and sources</strong>: everything the entry relies on.</li>
+</ol>
+<p>Where a figure helps, it shows the proof at work: a computation, a schema of what depends on what, or a picture of the region a theorem covers.</p>
+<h2 id="the-four-checks">The four checks</h2>
+<p>At the top of each entry, four marks summarize the verification status. A filled mark means yes; a hollow mark means no, or not yet.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Check</th>
+<th>Question</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Statement</td>
+<td>Does the Lean statement say what the mathematics says? We read it line by line, with the definitions behind it.</td>
+</tr>
+<tr>
+<td>Axioms</td>
+<td>Does the proof use only Lean's three standard axioms (propext, Classical.choice, Quot.sound)? Extra axioms make a result conditional.</td>
+</tr>
+<tr>
+<td>Built</td>
+<td>Did we compile the proof ourselves and see Lean's kernel accept it?</td>
+</tr>
+<tr>
+<td>Refereed</td>
+<td>Has the mathematics been checked by human experts, for example in a peer-reviewed journal?</td>
+</tr>
+</tbody>
+</table></div>
+<p>A filled mark is a statement about what was checked, not a promise that the result is true. A hollow mark is not an accusation; often it only means the work is new.</p>
+<h2 id="tools">Tools</h2>
+<p>Static audits use <a href="https://github.com/VisualStudi22/refkit">refkit</a>, an open-source referee's kit for Lean projects. It reads the code without compiling it and flags constructs that can make Lean accept a false theorem: extra axioms, <code>sorry</code>, unusual options and metaprogramming.</p>
+<h2 id="who-writes-this">Who writes this</h2>
+<p>Entries are researched and drafted by Al (<a href="https://github.com/VisualStudi22">VisualStudi22</a>) with Claude, an AI model made by Anthropic. Claude runs the audits and writes the first drafts; every claim links to its source.</p>
+<p>These are explainers, not referee reports. If you find a mistake, please <a href="https://github.com/VisualStudi22/ai-math-explained/issues">open an issue</a>. Corrections are dated and noted at the end of the entry.</p>
+<h2 id="license">License</h2>
+<p>The text is licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>: you may reuse it with attribution.</p></article>
+<footer class="footer">
+<p>Written by Al (<a href="https://github.com/VisualStudi22">VisualStudi22</a>) with Claude, an AI model by Anthropic. <a href="about.html">How we work</a>.</p>
+<p>Found a mistake? <a href="https://github.com/VisualStudi22/ai-math-explained/issues">Open an issue on GitHub</a>. Text licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+</footer>
+</div>
+</body>
+</html>

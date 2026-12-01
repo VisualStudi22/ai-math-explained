@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>#2 Axiom&#x27;s Extended Riemann Hypothesis claim | AI Math, Explained</title>
+<meta name="description" content="ERH for totally real and CM fields, in Lean, but conditional on three published results taken as axioms.">
+<meta property="og:title" content="#2 Axiom&#x27;s Extended Riemann Hypothesis claim | AI Math, Explained">
+<meta property="og:description" content="ERH for totally real and CM fields, in Lean, but conditional on three published results taken as axioms.">
+<meta property="og:image" content="https://visualstudi22.github.io/ai-math-explained/figures/fig-axiom-erh-schema.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://visualstudi22.github.io/ai-math-explained/figures/fig-axiom-erh-schema.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400..700&display=swap">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<div class="page">
+<header class="masthead"><a class="home" href="../index.html">AI Math, Explained</a></header>
+<article>
+<h1 class="entry-title"><span class="entry-number">#2</span> Axiom&#x27;s Extended Riemann Hypothesis claim</h1>
+<p class="byline">Published 29 November 2026 by Al</p>
+<section class="checks" aria-labelledby="checks-h"><h2 id="checks-h">Checks</h2><ul><li><span class="mark yes" aria-hidden="true"></span><span><span class="q">The Lean statement says what the mathematics says:</span> Yes.</span></li><li><span class="mark" aria-hidden="true"></span><span><span class="q">Only Lean's three standard axioms:</span> No.</span><span class="note">Three axioms stand in for published theorems; one of them is an arXiv preprint.</span></li><li><span class="mark" aria-hidden="true"></span><span><span class="q">Compiled and kernel-checked by us:</span> No.</span><span class="note">We read the code with refkit but have not compiled it.</span></li><li><span class="mark" aria-hidden="true"></span><span><span class="q">The mathematics was checked by human experts:</span> No.</span><span class="note">Preprint, not yet refereed.</span></li></ul><p class="more"><a href="#verification-status">Details in Verification status</a>. <a href="../about.html#the-four-checks">What the checks mean</a>.</p></section>
+<h2 id="the-problem">The problem</h2>
+<p>A <strong>number field</strong> K is a finite extension of the rational numbers, such as ℚ(√5) or ℚ(i). Each one has a <strong>Dedekind zeta function</strong>: for Re s &gt; 1,</p>
+<p class="display">ζ<sub>K</sub>(s) = Σ N(I)<sup>−s</sup>, summed over the nonzero ideals I of the ring of integers of K.</p>
+
+<p>It extends to the whole complex plane except for a pole at s = 1. For K = ℚ it is Riemann's ζ(s).</p>
+<p>The <strong>Extended Riemann Hypothesis (ERH)</strong> says that every zero of ζ<sub>K</sub> with 0 &lt; Re s &lt; 1 lies on the line Re s = 1/2. Because of the functional equation, this is the same as saying <strong>ζ<sub>K</sub> has no zeros with Re s &gt; 1/2</strong> (apart from the pole at 1, which does not count). Axiom proves it in that second form.</p>
+<p>Two words used below:</p>
+<ul>
+<li><strong>Totally real</strong>: every way of embedding K into ℂ lands inside ℝ. ℚ(√5) is totally real; ℚ(i) is not.</li>
+<li><strong>CM field</strong>: a totally imaginary quadratic extension of a totally real field, such as ℚ(i) or ℚ(e<sup>2πi/7</sup>).</li>
+</ul>
+<p><strong>A small example.</strong> For K = ℚ(√5), the zeta function factors as ζ<sub>K</sub>(s) = ζ(s) · L(s, χ<sub>5</sub>), where χ<sub>5</sub> is the Legendre symbol mod 5. So ERH for this field is the Riemann Hypothesis plus GRH for one Dirichlet L-function. The same trick works for every <strong>abelian</strong> field (Kronecker–Weber), so for those fields ERH follows from GRH for Dirichlet L-functions.</p>
+<p>The new cases are <strong>non-abelian</strong> fields. Example: K = ℚ(α) with α³ − 4α + 1 = 0. The polynomial has three real roots (so K is totally real), its discriminant is 229, a prime, and its Galois group is S<sub>3</sub>. Here ζ<sub>K</sub> is not a product of Dirichlet L-functions, so GRH alone says nothing about it.</p>
+<h2 id="history-and-why-it-matters">History and why it matters</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Date</th>
+<th>Event</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1859</td>
+<td>Riemann states his hypothesis for ζ(s).</td>
+</tr>
+<tr>
+<td>20th century</td>
+<td>The same question is asked for Dirichlet L-functions (GRH) and for Dedekind zeta functions (ERH). Since Dirichlet L-functions are special Hecke L-functions, ERH in its broad form implies GRH.</td>
+</tr>
+<tr>
+<td>Sept–Oct 2026</td>
+<td>OpenAI's "quasi-Riemann hypothesis" preprint; Cureton and Thorner (with Axiom's AxiomProver) then show that ζ<sub>K</sub> has no zeros with Re s &gt; 31/32 for <strong>every</strong> number field, formalized in Lean with only Lean's three standard axioms (<a href="cureton-thorner-31-32.html">entry #3</a>).</td>
+</tr>
+<tr>
+<td>20 Nov 2026</td>
+<td>Levent Alpöge proposes an AI-assisted proof of GRH for Dirichlet L-functions, formalized in Lean ("the method of Alpöge and Claude", in Axiom's words).</td>
+</tr>
+<tr>
+<td>29 Nov 2026</td>
+<td>Axiom announces ERH for totally real and CM fields, building on Alpöge's work.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Why people care.</strong> Many results in number theory and computer science are proved "assuming GRH" or "assuming ERH". Classic examples: an effective Chebotarev density theorem (how quickly primes split in a given way), Weinberger's result on Euclidean number fields with class number 1, and the deterministic version of the Miller primality test. Each case where ERH becomes a theorem turns some of these conditional results into unconditional ones, for the fields covered.</p>
+<p>The preprint folder already contains one such application: a paper using the totally real case to show that a specific elliptic curve (the Elkies–Klagsbrun–Li curve) has rank exactly 32, without assuming the Birch and Swinnerton-Dyer conjecture. That claim depends on the main result, so it has the same status (see below).</p>
+<h2 id="what-axiom-claims-and-when">What Axiom claims, and when</h2>
+<p>The claim appears in three places, and they do not say quite the same thing.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Source</th>
+<th>What it says</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Post on X</strong>, 29 Nov 2026</td>
+<td>Axiom "has proved" ERH for totally real and CM fields (and a second result on the Ramanujan–Petersson conjecture, not covered here), "both in Lean". No conditions are mentioned. Four days earlier Axiom had written that it had been sitting on the results for 2–3 weeks and invited guidance from the Lean community.</td>
+</tr>
+<tr>
+<td><strong>Lean repository</strong> (AxiomMath/erh-totally-real)</td>
+<td>The proof is conditional on three published theorems, which enter Lean as axioms.</td>
+</tr>
+<tr>
+<td><strong>Preprint</strong> (AxiomMath/erh-preprint)</td>
+<td>The proof is complete relative to the same three theorems. What is formalized in Lean is the deduction of the main theorems from them.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>The exact results</strong> (file main.lean). Each one says that an L-function is nonzero whenever Re s &gt; 1/2:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Lean name</th>
+<th>Field</th>
+<th>L-function</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>totallyReal_poleRemovedZeta</td>
+<td>any totally real field k</td>
+<td>ζ<sub>k</sub>, with its pole removed</td>
+</tr>
+<tr>
+<td>totallyReal_normTwist</td>
+<td>any totally real field k</td>
+<td>L(s, χ ∘ N) for every Dirichlet character χ</td>
+</tr>
+<tr>
+<td>totallyReal_uniformSign</td>
+<td>any totally real field k</td>
+<td>every finite-order Hecke character with the same sign at all real places</td>
+</tr>
+<tr>
+<td>cm_poleRemovedZeta, cm_normTwist</td>
+<td>any CM field</td>
+<td>the same two as above</td>
+</tr>
+<tr>
+<td>centralConj_poleRemovedZeta, centralConj_normTwist</td>
+<td>any field with a complex conjugation that commutes with every embedding</td>
+<td>the same two as above</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Not claimed.</strong> Number fields that are neither totally real nor CM (for example ℚ(∛2)), and Hecke characters of mixed sign. The preprint says plainly that for these the 31/32 half-plane of Cureton and Thorner is still the best known result.</p>
+<h2 id="verification-status">Verification status</h2>
+<p><strong>Short version (29 Nov 2026):</strong> the Lean deduction looks clean in a static audit, but we have not built it. The result is <strong>conditional</strong> on three axioms, one of which rests on a preprint. No independent check of how those axioms are worded in Lean has been published yet, as far as we found.</p>
+<figure>
+<div class="fig-scroll"><a href="../figures/fig-axiom-erh-schema.svg" title="Open the figure full size"><img src="../figures/fig-axiom-erh-schema.svg" alt="Schema: three dashed boxes for the axioms (Yuan–Zhang, Dasgupta–Kakde, Dasgupta–Kakde–Silliman–Wang, the last an arXiv preprint) and one solid box for the Cureton–Thorner theorem feed into the Lean deduction, which yields the totally real results; an arrow labelled ζ_K = ζ_K⁺ · L(s, η) leads from them to the CM results."></a></div>
+<figcaption>Lean checks the arrows, not the dashed boxes. Everything below the axioms is only as good as their Lean wording.</figcaption>
+</figure>
+
+<p>What we looked at: commit c578e9b of AxiomMath/erh-totally-real (29 Nov 2026), Lean v4.36.0, Mathlib pinned at fc4f59e, and its dependency AxiomMath/DedekindZetaZeroFree at 15f9d0d.</p>
+<h3 id="1-refkit-audit-static-the-code-is-read-not-compiled">1. refkit audit (static: the code is read, not compiled)</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Check</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Size</td>
+<td>2,612 Lean files and about 1.33 million lines in the closure of main.lean and external.lean</td>
+</tr>
+<tr>
+<td>Axioms</td>
+<td>exactly 3, all in external.lean, the one file the README allows to declare axioms; none anywhere else</td>
+</tr>
+<tr>
+<td>sorry, admit</td>
+<td>none in the code (the words appear only in comments)</td>
+</tr>
+<tr>
+<td>native_decide, implemented_by, extern</td>
+<td>none found</td>
+</tr>
+<tr>
+<td>Warnings</td>
+<td>84, almost all <code>set_option backward.isDefEq.respectTransparency false</code> and 3 local instance removals. These change how the elaborator searches, not what the kernel accepts, so they are not soundness holes.</td>
+</tr>
+<tr>
+<td>Not covered</td>
+<td>the dependency library and vendored class field theory (36 modules refkit could not resolve)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Not done: we have no Lean build on our machine, so no kernel check and no <code>#print axioms</code> of our own. The repository says its final axiom report is recorded separately.</p>
+<h3 id="2-are-the-statements-the-real-theorems">2. Are the statements the real theorems?</h3>
+<p>We read the definitions behind the seven results.</p>
+<ul>
+<li><code>entireRayHeckeL k χ</code> is defined as the unique entire function equal to (s − 1 if χ is principal, otherwise 1) × Σ χ(I) N(I)<sup>−s</sup> for Re s &gt; 1. Multiplying by s − 1 only removes the pole. ✔</li>
+<li>If no such function existed, the definition would give 0. That junk value works against the claim ("≠ 0" would then be false), so the theorems cannot be true by accident. ✔</li>
+<li>L(s, χ ∘ N) is taken at modulus q, which drops finitely many Euler factors. Those factors have no zeros with Re s &gt; 0, so nothing changes to the right of 1/2. ✔</li>
+<li>"CM field" is Mathlib's own definition (NumberField.IsCMField). ✔</li>
+<li>Taking k = ℚ in the first result gives the Riemann Hypothesis itself; that part comes from Alpöge's earlier work.</li>
+</ul>
+<p>Verdict: the Lean statements say what the README says.</p>
+<h3 id="3-the-three-axioms-the-real-question">3. The three axioms: the real question</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Axiom</th>
+<th>Assumes</th>
+<th>Source status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>averagedColmez</td>
+<td>Yuan–Zhang, averaged Colmez formula (Thm 1.1)</td>
+<td>Annals of Math. 2018, erratum 2023; also proved independently by Andreatta–Goren–Howard–Madapusi Pera</td>
+</tr>
+<tr>
+<td>dasguptaKakde</td>
+<td>strong Brumer–Stark away from 2 (Thm 1.3)</td>
+<td>Annals of Math. 2023</td>
+</tr>
+<tr>
+<td>dkswDyadicUnits</td>
+<td>Brumer–Stark over ℤ, at the prime 2 (Thm 1.1)</td>
+<td><strong>arXiv preprint 2310.16399v1 (Oct 2023)</strong>. We found no journal version, so "published" in the README is generous.</td>
+</tr>
+</tbody>
+</table></div>
+<p>The weak point is not the papers but how the axioms are written in Lean. Each axiom is stated with the project's <strong>own</strong> definitions (for example Faltings heights of CM abelian schemes, which Mathlib does not have). The three statement files import about 1,630 project files (about 770,000 lines). That overcounts, since imports also carry proofs, but it shows the axioms do not use Mathlib's vocabulary alone. If one of those definitions differs from the paper's, an axiom can say more than the paper proves, or even something false, and from a false axiom Lean will accept anything.</p>
+<p>One spot check passed: the Yuan–Zhang formula needs the primitive quadratic L-function (an imprimitive one would change the value of L′/L at 0), and the code proves <code>quadChar_isPrimitive</code>. ✔</p>
+<p>One inconsistency found: docs/averaged-colmez.md says the repository introduces no global axiom for this formula, while external.lean declares exactly that axiom. It looks like documentation left over from an earlier version. It does not affect correctness, but it should be fixed.</p>
+<h3 id="4-the-announcement-versus-the-code">4. The announcement versus the code</h3>
+<p>The repository and the preprint state the three conditions clearly. The post on X does not. A fair reading: <strong>Lean checks that the three theorems imply ERH for these fields; it does not check the three theorems, or that their Lean wording matches the papers.</strong></p>
+<h2 id="the-proof-idea">The proof idea</h2>
+<p>This section follows the authors' own description (abstract and introduction of the preprint). We have not checked the 43,000-word argument.</p>
+<p><strong>The squeeze, over ℚ (Alpöge and Claude).</strong> Build one large determinant out of iterated theta lifts on unitary groups. Bound it from above and from below. The leading terms of the two bounds are equal, because one period can be evaluated exactly (over ℚ, by the Chowla–Selberg formula for a CM elliptic curve). What is left is a one-sided inequality for a sum over primes. A theorem of Landau then turns that one-sided inequality into "no zeros with Re s &gt; 1/2". Roughly: Landau's theorem says a series with nonnegative terms has a singularity at the real point where it stops converging, and a zero to the right of 1/2 would force a singularity in the wrong place.</p>
+<p><strong>What changes over a totally real field k.</strong> Every ingredient that used ℚ is replaced:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Over ℚ</th>
+<th>Over a totally real field k</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>an imaginary quadratic field</td>
+<td>a CM extension F = k(√−δ), chosen carefully</td>
+</tr>
+<tr>
+<td>a CM elliptic curve</td>
+<td>abelian varieties with multiplication by the integers of F</td>
+</tr>
+<tr>
+<td>Chowla–Selberg formula</td>
+<td>the averaged Colmez formula (axiom 1)</td>
+</tr>
+<tr>
+<td>Stickelberger's theorem</td>
+<td>the Brumer–Stark theorems (axioms 2 and 3), used to bound Selmer groups in the error term</td>
+</tr>
+<tr>
+<td>the classical zero-free region</td>
+<td>the Cureton–Thorner half-plane Re s &gt; 31/32</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>From totally real to CM fields.</strong> If K is a CM field with totally real subfield K⁺, then ζ<sub>K</sub>(s) = ζ<sub>K⁺</sub>(s) · L(s, η), where η is the quadratic character of K/K⁺. That character is odd at every real place, so it has a uniform sign, and both factors are covered by the totally real results.</p>
+<p><strong>Where it stops.</strong> A character with mixed signs stays mixed after the trick above, so the method never reaches it, nor fields that are neither totally real nor CM.</p>
+<h2 id="short-proofs-of-the-key-steps">Short proofs of the key steps</h2>
+<p>There is no short proof of the theorem itself: the argument runs to 43,000 words and 1.3 million lines of Lean. What fits in a few lines are the three steps that connect the core result to the statements in the table. They are standard, and we give them in full, because they show exactly what the core theorem must deliver.</p>
+<div class="theorem">
+<p><strong>Lemma A (half the strip is enough).</strong> <em>If ζ<sub>K</sub> has no zeros with Re s &gt; 1/2, then every zero with 0 &lt; Re s &lt; 1 lies on the line Re s = 1/2.</em></p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> The completed function Λ<sub>K</sub>(s) = |d<sub>K</sub>|<sup>s/2</sup> Γ<sub>ℝ</sub>(s)<sup>r₁</sup> Γ<sub>ℂ</sub>(s)<sup>r₂</sup> ζ<sub>K</sub>(s) satisfies Λ<sub>K</sub>(s) = Λ<sub>K</sub>(1 − s) (Hecke). The gamma factors never vanish and have no poles with Re s &gt; 0, so in the strip the zeros of ζ<sub>K</sub> are those of Λ<sub>K</sub>. A zero ρ with Re ρ &lt; 1/2 would give a zero 1 − ρ with Re(1 − ρ) &gt; 1/2, which is excluded. <span class="qed">∎</span></p>
+</div>
+<div class="theorem">
+<p><strong>Lemma B (abelian fields reduce to GRH).</strong> <em>If K/ℚ is abelian, the zeros of ζ<sub>K</sub> with Re s &gt; 0 are the zeros of a finite product of Dirichlet L-functions. So GRH implies ERH for K.</em></p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> By Kronecker–Weber, K corresponds to a group X of Dirichlet characters modulo some Q, with |X| = [K : ℚ], and every prime that ramifies in K divides Q. Remove from both sides the Euler factors at the primes dividing Q. At any other prime p, let f be the order of its Frobenius in Gal(K/ℚ). Then p splits into g = [K : ℚ]/f primes of norm p<sup>f</sup>, so ζ<sub>K</sub> has the factor (1 − p<sup>−fs</sup>)<sup>−g</sup>. The values χ(p) for χ in X run through the f-th roots of unity, each g times, and ∏<sub>ω<sup>f</sup> = 1</sub>(1 − ωx) = 1 − x<sup>f</sup>. So the factor of ∏<sub>χ ∈ X</sub> L(s, χ) at p is the same. The removed factors have the form (1 − u p<sup>−s</sup>)<sup>−1</sup> with |u| ≤ 1, which neither vanish nor blow up when Re s &gt; 0. <span class="qed">∎</span></p>
+</div>
+<div class="theorem">
+<p><strong>Lemma C (CM fields reduce to totally real ones).</strong> <em>Let K be a CM field with totally real subfield K⁺, and η the quadratic Hecke character of K⁺ attached to K/K⁺. Then ζ<sub>K</sub>(s) = ζ<sub>K⁺</sub>(s) · L(s, η), and η has the same sign, −1, at every real place of K⁺.</em></p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> Compare the Euler factors at a prime 𝔭 of K⁺, with q = N𝔭.</p>
+<ul>
+<li>𝔭 splits in K: ζ<sub>K</sub> has the factor (1 − q<sup>−s</sup>)<sup>−2</sup>, and η(𝔭) = 1.</li>
+<li>𝔭 is inert: ζ<sub>K</sub> has (1 − q<sup>−2s</sup>)<sup>−1</sup> = (1 − q<sup>−s</sup>)<sup>−1</sup>(1 + q<sup>−s</sup>)<sup>−1</sup>, and η(𝔭) = −1.</li>
+<li>𝔭 ramifies: ζ<sub>K</sub> has (1 − q<sup>−s</sup>)<sup>−1</sup>, and η(𝔭) = 0.</li>
+</ul>
+<p>In every case the factor equals (1 − q<sup>−s</sup>)<sup>−1</sup>(1 − η(𝔭)q<sup>−s</sup>)<sup>−1</sup>. Since K is totally imaginary, every real place of K⁺ becomes complex in K, so η is −1 at each of them. <span class="qed">∎</span></p>
+</div>
+<p>Putting it together: ζ<sub>K⁺</sub> is covered by the totally real zeta result, and L(s, η) by the uniform-sign result. L(s, η) has no pole, so a zero of ζ<sub>K</sub> with Re s &gt; 1/2 would be a zero of one of the two factors, which is excluded. That is the arrow at the bottom of the figure. (The Lean code reaches the CM statements by a slightly different route, through twists of modulus 4q.)</p>
+<h2 id="links-and-sources">Links and sources</h2>
+<p><strong>Axiom's work</strong></p>
+<ul>
+<li><a href="https://github.com/AxiomMath/erh-totally-real">Lean repository: AxiomMath/erh-totally-real</a> (audited at commit c578e9b)</li>
+<li><a href="https://github.com/AxiomMath/erh-preprint/blob/main/paper.pdf">Preprint (PDF)</a>, also at <a href="https://hexagonmath.org/2611.01389v1">hexagonmath.org/2611.01389v1</a></li>
+<li><a href="https://github.com/AxiomMath/DedekindZetaZeroFree">Dependency: AxiomMath/DedekindZetaZeroFree</a> (Cureton–Thorner, Re s &gt; 31/32), paper at <a href="https://hexagonmath.org/2610.00200v1">hexagonmath.org/2610.00200v1</a></li>
+<li>Axiom's posts on X, 25 and 29 November 2026</li>
+</ul>
+<p><strong>The three results used as axioms</strong></p>
+<ul>
+<li>Yuan and Zhang, On the averaged Colmez conjecture, Annals of Mathematics 187 (2018): <a href="https://doi.org/10.4007/annals.2018.187.2.4">doi:10.4007/annals.2018.187.2.4</a>; erratum (2023): <a href="https://doi.org/10.4007/annals.2023.198.2.8">doi:10.4007/annals.2023.198.2.8</a></li>
+<li>Dasgupta and Kakde, On the Brumer–Stark conjecture, Annals of Mathematics 197 (2023): <a href="https://doi.org/10.4007/annals.2023.197.1.5">doi:10.4007/annals.2023.197.1.5</a></li>
+<li>Dasgupta, Kakde, Silliman and Wang, The Brumer–Stark conjecture over ℤ: <a href="https://arxiv.org/abs/2310.16399v1">arXiv:2310.16399v1</a></li>
+</ul>
+<p><strong>Background</strong></p>
+<ul>
+<li><a href="https://en.wikipedia.org/wiki/Generalized_Riemann_hypothesis">Generalized Riemann hypothesis (Wikipedia)</a></li>
+<li><a href="https://github.com/VisualStudi22/refkit">refkit</a>, the audit tool used in the verification section</li>
+</ul>
+</article>
+<footer class="footer">
+<p>Written by Al (<a href="https://github.com/VisualStudi22">VisualStudi22</a>) with Claude, an AI model by Anthropic. <a href="../about.html">How we work</a>.</p>
+<p>Found a mistake? <a href="https://github.com/VisualStudi22/ai-math-explained/issues">Open an issue on GitHub</a>. Text licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+</footer>
+</div>
+</body>
+</html>
