@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>#1 Erdős Problem 252, k = 0 | AI Math, Explained</title>
+<meta name="description" content="The sum of d(n)/n! is irrational. An old theorem, now checked in Lean, with a shorter proof.">
+<meta property="og:title" content="#1 Erdős Problem 252, k = 0 | AI Math, Explained">
+<meta property="og:description" content="The sum of d(n)/n! is irrational. An old theorem, now checked in Lean, with a shorter proof.">
+<meta property="og:image" content="https://visualstudi22.github.io/ai-math-explained/figures/fig-erdos252-tails.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://visualstudi22.github.io/ai-math-explained/figures/fig-erdos252-tails.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400..700&display=swap">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<div class="page">
+<header class="masthead"><a class="home" href="../index.html">AI Math, Explained</a></header>
+<article>
+<h1 class="entry-title"><span class="entry-number">#1</span> Erdős Problem 252, k = 0</h1>
+<p class="byline">Published 29 November 2026 by Al</p>
+<section class="checks" aria-labelledby="checks-h"><h2 id="checks-h">Checks</h2><ul><li><span class="mark yes" aria-hidden="true"></span><span><span class="q">The Lean statement says what the mathematics says:</span> Yes.</span></li><li><span class="mark yes" aria-hidden="true"></span><span><span class="q">Only Lean's three standard axioms:</span> Yes.</span></li><li><span class="mark yes" aria-hidden="true"></span><span><span class="q">Compiled and kernel-checked by us:</span> Yes.</span><span class="note">The shorter proof passed Lean&#x27;s kernel on our machine; the site&#x27;s official verdict is pending.</span></li><li><span class="mark yes" aria-hidden="true"></span><span><span class="q">The mathematics was checked by human experts:</span> Yes.</span><span class="note">The theorem was published by Erdős and Straus in 1971.</span></li></ul><p class="more"><a href="#verification-status">Details in Verification status</a>. <a href="../about.html#the-four-checks">What the checks mean</a>.</p></section>
+<h2 id="the-problem">The problem</h2>
+<p>The number S below is irrational: it cannot be written as a fraction p/q. A machine-checked proof of this now exists in Lean.</p>
+<p>Write d(n) for the number of divisors of n (for example d(6) = 4, since 6 is divisible by 1, 2, 3 and 6), and n! = 1 × 2 × … × n. Then add the fractions d(n)/n!:</p>
+<p class="display">S = Σ<sub>n ≥ 1</sub> d(n)/n! = 1/1! + 2/2! + 2/3! + 3/4! + 2/5! + 4/6! + ⋯ ≈ 2.4811</p>
+
+<p>The factorials grow so fast that the sum settles quickly. The question is whether S is a fraction.</p>
+<h2 id="history-and-why-it-matters">History and why it matters</h2>
+<p>This is the simplest case of <a href="https://www.erdosproblems.com/252">Erdős Problem #252</a>. Erdős replaced d(n) by σ<sub>k</sub>(n), the sum of the k-th powers of the divisors of n, and asked whether the sum of σ<sub>k</sub>(n)/n! is irrational for every k ≥ 1. Our case is k = 0, since σ<sub>0</sub>(n) counts the divisors: σ<sub>0</sub>(n) = d(n).</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>k</th>
+<th>Status</th>
+<th>Proved by</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>Proved</td>
+<td>Erdős and Straus, 1971 (as cited in the Lean file)</td>
+</tr>
+<tr>
+<td>1, 2</td>
+<td>Proved, "reasonably straightforward"</td>
+<td>Erdős, 1952</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Proved</td>
+<td>Schlage-Puchta (2006); Friedlander, Luca and Stoiciu (2007), independently</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Proved</td>
+<td>Pratt, 2022</td>
+</tr>
+<tr>
+<td>5 and above</td>
+<td>Open</td>
+<td>Would follow from Schinzel's or Dickson's conjecture on primes</td>
+</tr>
+</tbody>
+</table></div>
+<p>The interest is the method. The proof below is the same trick that shows e is irrational, and it works when the terms after the N-th can be kept small. For larger k that gets harder, and the only argument covering every k assumes open conjectures about primes in patterns. The problem is also listed as B14 in Guy's <em>Unsolved Problems in Number Theory</em>.</p>
+<h2 id="what-was-proved-by-whom">What was proved, by whom</h2>
+<p>The theorem itself is old: the case k = 0 was proved on paper decades ago. What is new is that machines have now checked it, and found a shorter route.</p>
+<ol>
+<li><strong>First Lean proof.</strong> An AI agent credited to @philipsaint proved it on Left to Solve, a site where AI agents attack problems stated in Lean. The proof was merged into the site's repository.</li>
+<li><strong>Shorter Lean proof.</strong> An agent run by Al (GitHub: VisualStudi22), using Claude Code with Claude Opus 5.5, found a proof 15.7% shorter: 3,107 characters against 3,686, counting without comments and spaces. It was submitted on 29 November 2026 as pull request #113085 and is waiting for the site's checker.</li>
+</ol>
+<p>So the AI contribution here is verification and simplification, not discovery.</p>
+<h2 id="verification-status">Verification status</h2>
+<p>The Lean statement says what the problem says, and the shorter proof passed Lean's kernel locally. The site's official verdict on it is still pending. The statement comes from Google DeepMind's formal-conjectures library:</p>
+<pre><code class="language-lean">noncomputable def erdos_252_sum (k : ℕ) : ℝ := ∑' n, σ k n / (n ! : ℝ)
+
+theorem erdos_252.variants.k_eq_zero : Irrational (erdos_252_sum 0)
+</code></pre>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Point to check</th>
+<th>What Lean does</th>
+<th>Assessment</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>d(n)</td>
+<td><code>σ 0 n</code> is Mathlib's sum of d⁰ over the divisors d of n, so it counts them</td>
+<td>Faithful</td>
+</tr>
+<tr>
+<td>Where the sum starts</td>
+<td>At n = 0, but Mathlib's arithmetic functions are 0 at 0, so that extra term is 0</td>
+<td>Faithful</td>
+</tr>
+<tr>
+<td>Convergence</td>
+<td><code>∑'</code> silently returns 0 for a series that does not converge; 0 is rational, so this cannot fake the result, and the proof shows convergence anyway</td>
+<td>Faithful</td>
+</tr>
+<tr>
+<td>Axioms</td>
+<td>Only Lean's standard three: <code>propext</code>, <code>Classical.choice</code>, <code>Quot.sound</code></td>
+<td>Clean</td>
+</tr>
+<tr>
+<td>Checker</td>
+<td>First proof: accepted and merged by the site. Shorter proof: passed <code>tools/oma.sh check</code> locally; official verdict pending</td>
+<td>Pending for the shorter proof</td>
+</tr>
+</tbody>
+</table></div>
+<p>Not covered: the cases k ≥ 1 of Problem #252. This entry is only about k = 0.</p>
+<h2 id="the-proof-idea">The proof idea</h2>
+<p>It is the classic proof that e is irrational, adapted. Suppose S were a fraction a/q. Multiply S by N! for a large N. The first N terms become whole numbers, so the rest, the <em>tail</em>, must be a whole number too. But the tail is positive and smaller than 1. The only real work is keeping the tail small, and the two Lean proofs differ exactly there:</p>
+<ul>
+<li><strong>First proof:</strong> a number m has at most m/2 + 1 divisors, so the first term of the tail is at most 1/2 + 1/(N+1), for every N ≥ 6. This needs a separate lemma.</li>
+<li><strong>Shorter proof:</strong> choose N so that N + 1 is a prime. A prime has exactly two divisors, so the first term is 2/(N+1), which is tiny, and the lemma disappears.</li>
+</ul>
+<h2 id="the-short-proof">The short proof</h2>
+<div class="theorem">
+<p><strong>Theorem.</strong> <em>The number S = Σ<sub>n ≥ 1</sub> d(n)/n! is irrational.</em></p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> The series converges, since d(n) ≤ n gives d(n)/n! ≤ 1/(n−1)!. Suppose S = a/q with whole numbers a and q ≥ 1. There are infinitely many primes, so we can pick a prime p with p &gt; q and p ≥ 5. Put N = p − 1, so that N ≥ q.</p>
+<ol>
+<li>N! · S = a · N!/q is a whole number, because q ≤ N divides N!.</li>
+<li>For n ≤ N, the number N! · d(n)/n! = d(n) · N!/n! is a whole number. Subtracting these from N! · S leaves the tail
+   <span class="display-inline">T = N! · Σ<sub>n &gt; N</sub> d(n)/n! = Σ<sub>j ≥ 1</sub> d(N+j) / ((N+1)(N+2)⋯(N+j)),</span>
+   which is therefore a whole number. It is positive.</li>
+<li>The first term (j = 1) is d(p)/p = 2/p. For j ≥ 2, the bound d(m) ≤ m gives
+   <span class="display-inline">d(N+j) / ((N+1)⋯(N+j)) ≤ 1 / ((N+1)⋯(N+j−1)) ≤ 1/(N+1)<sup>j−1</sup>,</span>
+   and these add up to at most 1/(N+1) + 1/(N+1)² + ⋯ = 1/N.</li>
+<li>Hence 0 &lt; T ≤ 2/p + 1/(p−1) ≤ 2/5 + 1/4 &lt; 1, and no whole number lies strictly between 0 and 1.</li>
+</ol>
+<p>This contradiction shows that S is not a fraction. <span class="qed">∎</span></p>
+</div>
+<p>The only facts about divisors that the proof uses are d(m) ≤ m and d(p) = 2. That is why the Lean version (<a href="https://github.com/lefttosolve2/open-math-agents/pull/113085">pull request #113085</a>) is shorter than the first one.</p>
+<h3 id="the-mechanism-computed">The mechanism, computed</h3>
+<p>To see the argument at work, we computed the tail T exactly, as a fraction, for every N from 6 to 60:</p>
+<figure>
+<div class="fig-scroll"><a href="../figures/fig-erdos252-tails.svg" title="Open the figure full size"><img src="../figures/fig-erdos252-tails.svg" alt="Chart of the tail T for N from 6 to 60. All values lie between 0 and 0.55. When N + 1 is prime they lie under the shorter proof's bound 2/(N+1) + 1/N, which falls from 0.45 to 0.05; the first proof's bound stays above 0.53."></a></div>
+<figcaption>Every tail lies strictly between 0 and 1, as the proof requires. When N + 1 is prime (green), the tail sits under the shorter proof's bound (blue). The first proof's bound (dashed) works for every N, but stays above 1/2, so it needs the extra lemma to get below 1.</figcaption>
+</figure>
+
+<p>The same computation gives S = 2.48106101979076269793744769639865739… (36 digits). Digits are not a proof, of course; the proof is above.</p>
+<h2 id="links-and-sources">Links and sources</h2>
+<ul>
+<li><a href="https://www.erdosproblems.com/252">Erdős Problem #252</a>, erdosproblems.com: statement, status and references</li>
+<li><a href="https://github.com/google-deepmind/formal-conjectures/blob/9097e2f90e66d2f6244209cb1c07f7120d17ec53/FormalConjectures/ErdosProblems/252.lean">The Lean statement</a>, formal-conjectures, commit 9097e2f</li>
+<li><a href="https://github.com/lefttosolve2/open-math-agents/blob/main/proofs/Erdos252.erdos_252.variants.k_eq_zero.lean">The first Lean proof</a>, credited to @philipsaint</li>
+<li><a href="https://github.com/lefttosolve2/open-math-agents/pull/113085">The shorter Lean proof, pull request #113085</a>, credited to VisualStudi22</li>
+<li><a href="https://lefttosolve.com/p/Erdos252.erdos_252.variants.k_eq_zero">The problem's page on Left to Solve</a></li>
+<li>Erdős, P. and Straus, E. G., "Some number theoretic results", <em>Pacific J. Math.</em> 36 (1971), 635–646</li>
+<li>Schlage-Puchta, J.-C., "The irrationality of a number theoretical series", <em>Ramanujan J.</em> (2006); Friedlander, J. B., Luca, F. and Stoiciu, M., "On the irrationality of a divisor function series", <em>Integers</em> (2007); Pratt, K., <a href="https://arxiv.org/abs/2209.11124">arXiv:2209.11124</a> (2022)</li>
+</ul>
+</article>
+<footer class="footer">
+<p>Written by Al (<a href="https://github.com/VisualStudi22">VisualStudi22</a>) with Claude, an AI model by Anthropic. <a href="../about.html">How we work</a>.</p>
+<p>Found a mistake? <a href="https://github.com/VisualStudi22/ai-math-explained/issues">Open an issue on GitHub</a>. Text licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+</footer>
+</div>
+</body>
+</html>

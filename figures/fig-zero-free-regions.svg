@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675" role="img" aria-label="Zero-free regions for Dedekind zeta functions" font-family="'Source Serif 4', 'Source Serif Pro', Georgia, serif">
+<rect width="1200" height="675" fill="#ffffff"/>
+<text x="60.0" y="62.0" font-size="30" fill="#1c2430" text-anchor="start" font-weight="650" font-style="normal">Where the zeros of a Dedekind zeta function cannot be</text>
+<text x="60.0" y="100.0" font-size="20" fill="#5a6472" text-anchor="start" font-weight="400" font-style="normal">The right edge of the critical strip, zoomed in. Shaded bands are proved zero-free; the dashed line is the Riemann hypothesis.</text>
+<rect x="90.0" y="140" width="791.2" height="440" fill="#f3f5f8"/>
+<defs><pattern id="hatch" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="10" stroke="#2148b8" stroke-width="2" opacity="0.35"/></pattern></defs>
+<rect x="701.4" y="140" width="134.9" height="440" fill="url(#hatch)"/>
+<rect x="836.3" y="140" width="45.0" height="440" fill="#2f6b4f" opacity="0.85"/>
+<polyline points="841.9,580.0 846.8,576.3 850.1,572.7 852.5,569.0 854.4,565.3 855.9,561.7 857.1,558.0 858.2,554.3 859.0,550.7 859.8,547.0 860.5,543.3 861.1,539.7 861.6,536.0 862.1,532.3 862.5,528.7 862.9,525.0 863.2,521.3 863.6,517.7 863.9,514.0 864.1,510.3 864.4,506.7 864.6,503.0 864.9,499.3 865.1,495.7 865.3,492.0 865.5,488.3 865.7,484.7 865.8,481.0 866.0,477.3 866.1,473.7 866.3,470.0 866.4,466.3 866.6,462.7 866.7,459.0 866.8,455.3 866.9,451.7 867.1,448.0 867.2,444.3 867.3,440.7 867.4,437.0 867.5,433.3 867.6,429.7 867.6,426.0 867.7,422.3 867.8,418.7 867.9,415.0 868.0,411.3 868.1,407.7 868.1,404.0 868.2,400.3 868.3,396.7 868.3,393.0 868.4,389.3 868.5,385.7 868.5,382.0 868.6,378.3 868.7,374.7 868.7,371.0 868.8,367.3 868.8,363.7 868.9,360.0 868.9,356.3 869.0,352.7 869.0,349.0 869.1,345.3 869.1,341.7 869.2,338.0 869.2,334.3 869.3,330.7 869.3,327.0 869.4,323.3 869.4,319.7 869.4,316.0 869.5,312.3 869.5,308.7 869.6,305.0 869.6,301.3 869.6,297.7 869.7,294.0 869.7,290.3 869.8,286.7 869.8,283.0 869.8,279.3 869.9,275.7 869.9,272.0 869.9,268.3 870.0,264.7 870.0,261.0 870.0,257.3 870.0,253.7 870.1,250.0 870.1,246.3 870.1,242.7 870.2,239.0 870.2,235.3 870.2,231.7 870.3,228.0 870.3,224.3 870.3,220.7 870.3,217.0 870.4,213.3 870.4,209.7 870.4,206.0 870.4,202.3 870.5,198.7 870.5,195.0 870.5,191.3 870.5,187.7 870.6,184.0 870.6,180.3 870.6,176.7 870.6,173.0 870.6,169.3 870.7,165.7 870.7,162.0 870.7,158.3 870.7,154.7 870.8,151.0 870.8,147.3 870.8,143.7 870.8,140.0" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-dasharray="5 4"/>
+<line x1="881.2" x2="881.2" y1="140" y2="580" stroke="#1c2430" stroke-width="2"/>
+<line x1="161.9" x2="161.9" y1="140" y2="580" stroke="#1c2430" stroke-width="2" stroke-dasharray="8 7"/>
+<line x1="90" x2="910" y1="580" y2="580" stroke="#1c2430" stroke-width="1.5"/>
+<line x1="161.9" x2="161.9" y1="580" y2="588" stroke="#1c2430" stroke-width="1.5"/>
+<line x1="701.4" x2="701.4" y1="580" y2="588" stroke="#1c2430" stroke-width="1.5"/>
+<line x1="836.3" x2="836.3" y1="580" y2="588" stroke="#1c2430" stroke-width="1.5"/>
+<line x1="881.2" x2="881.2" y1="580" y2="588" stroke="#1c2430" stroke-width="1.5"/>
+<text x="161.9" y="612.0" font-size="19" fill="#1c2430" text-anchor="middle" font-weight="400" font-style="normal">1/2</text>
+<text x="699.4" y="612.0" font-size="19" fill="#1c2430" text-anchor="end" font-weight="400" font-style="normal">7/8</text>
+<text x="830.3" y="612.0" font-size="19" fill="#1c2430" text-anchor="end" font-weight="400" font-style="normal">31/32</text>
+<text x="887.2" y="612.0" font-size="19" fill="#1c2430" text-anchor="start" font-weight="400" font-style="normal">1</text>
+<text x="500.0" y="644.0" font-size="19" fill="#5a6472" text-anchor="middle" font-weight="400" font-style="normal">Re s (real part)</text>
+<text x="78.0" y="152.0" font-size="18" fill="#5a6472" text-anchor="end" font-weight="400" font-style="normal">Im s</text>
+<g stroke="#ffffff" stroke-width="3"><line x1="856.0" y1="560" x2="872.0" y2="576"/><line x1="856.0" y1="576" x2="872.0" y2="560"/></g>
+<rect x="926.0" y="146" width="16" height="16" fill="#2f6b4f"/>
+<text x="954.0" y="160.0" font-size="19" fill="#1c2430" text-anchor="start" font-weight="650" font-style="normal">Cureton–Thorner, 2026</text><text x="954.0" y="184.0" font-size="18" fill="#5a6472" text-anchor="start" font-weight="400" font-style="normal">every number field</text><text x="954.0" y="208.0" font-size="18" fill="#5a6472" text-anchor="start" font-weight="400" font-style="normal">(Re s > 31/32)</text>
+<rect x="926.0" y="256" width="16" height="16" fill="url(#hatch)" stroke="#2148b8" stroke-width="1"/>
+<text x="954.0" y="270.0" font-size="19" fill="#1c2430" text-anchor="start" font-weight="650" font-style="normal">OpenAI, 2026 (claimed)</text><text x="954.0" y="294.0" font-size="18" fill="#5a6472" text-anchor="start" font-weight="400" font-style="normal">Dirichlet L-functions</text><text x="954.0" y="318.0" font-size="18" fill="#5a6472" text-anchor="start" font-weight="400" font-style="normal">only (Re s > 7/8)</text>
+<line x1="926.0" x2="942.0" y1="374" y2="374" stroke="#1c2430" stroke-width="2.5" stroke-dasharray="5 4"/>
+<text x="954.0" y="380.0" font-size="19" fill="#1c2430" text-anchor="start" font-weight="650" font-style="normal">Classical region</text><text x="954.0" y="404.0" font-size="18" fill="#5a6472" text-anchor="start" font-weight="400" font-style="normal">hugs Re s = 1, thinner</text><text x="954.0" y="428.0" font-size="18" fill="#5a6472" text-anchor="start" font-weight="400" font-style="normal">as Im s grows (schematic)</text>
+<g stroke="#1c2430" stroke-width="3"><line x1="927.0" y1="468" x2="941.0" y2="482"/><line x1="927.0" y1="482" x2="941.0" y2="468"/></g>
+<text x="954.0" y="480.0" font-size="19" fill="#1c2430" text-anchor="start" font-weight="650" font-style="normal">Siegel zero</text><text x="954.0" y="504.0" font-size="18" fill="#5a6472" text-anchor="start" font-weight="400" font-style="normal">a real zero this close</text><text x="954.0" y="528.0" font-size="18" fill="#5a6472" text-anchor="start" font-weight="400" font-style="normal">to 1 is now ruled out</text>
+<text x="171.9" y="170.0" font-size="18" fill="#1c2430" text-anchor="start" font-weight="400" font-style="normal">Riemann hypothesis: all zeros</text>
+<text x="171.9" y="194.0" font-size="18" fill="#1c2430" text-anchor="start" font-weight="400" font-style="normal">on this line (open)</text>
+</svg>

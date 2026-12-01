@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675" role="img" aria-label="Tail values for Erdős problem 252, k = 0" font-family="'Source Serif 4', 'Source Serif Pro', Georgia, serif">
+<rect width="1200" height="675" fill="#ffffff"/>
+<text x="60.0" y="62.0" font-size="30" fill="#1c2430" text-anchor="start" font-weight="650" font-style="normal">Erdős 252, k = 0: the tail T is a whole number, yet always below 1</text>
+<text x="60.0" y="100.0" font-size="20" fill="#5a6472" text-anchor="start" font-weight="400" font-style="normal">Computed exactly for N = 6 to 60. Choosing N + 1 prime makes the bound so small that no extra lemma is needed.</text>
+<line x1="120" x2="870" y1="580.0" y2="580.0" stroke="#dde2e8" stroke-width="1"/>
+<text x="106.0" y="587.0" font-size="18" fill="#5a6472" text-anchor="end" font-weight="400" font-style="normal">0</text>
+<line x1="120" x2="870" y1="472.5" y2="472.5" stroke="#dde2e8" stroke-width="1"/>
+<text x="106.0" y="479.5" font-size="18" fill="#5a6472" text-anchor="end" font-weight="400" font-style="normal">0.25</text>
+<line x1="120" x2="870" y1="365.0" y2="365.0" stroke="#dde2e8" stroke-width="1"/>
+<text x="106.0" y="372.0" font-size="18" fill="#5a6472" text-anchor="end" font-weight="400" font-style="normal">0.5</text>
+<line x1="120" x2="870" y1="257.5" y2="257.5" stroke="#dde2e8" stroke-width="1"/>
+<text x="106.0" y="264.5" font-size="18" fill="#5a6472" text-anchor="end" font-weight="400" font-style="normal">0.75</text>
+<line x1="120" x2="870" y1="150.0" y2="150.0" stroke="#dde2e8" stroke-width="1"/>
+<text x="106.0" y="157.0" font-size="18" fill="#5a6472" text-anchor="end" font-weight="400" font-style="normal">1</text>
+<line x1="120" x2="870" y1="150.0" y2="150.0" stroke="#1c2430" stroke-width="2"/>
+<text x="175.6" y="610.0" font-size="18" fill="#5a6472" text-anchor="middle" font-weight="400" font-style="normal">10</text>
+<text x="314.4" y="610.0" font-size="18" fill="#5a6472" text-anchor="middle" font-weight="400" font-style="normal">20</text>
+<text x="453.3" y="610.0" font-size="18" fill="#5a6472" text-anchor="middle" font-weight="400" font-style="normal">30</text>
+<text x="592.2" y="610.0" font-size="18" fill="#5a6472" text-anchor="middle" font-weight="400" font-style="normal">40</text>
+<text x="731.1" y="610.0" font-size="18" fill="#5a6472" text-anchor="middle" font-weight="400" font-style="normal">50</text>
+<text x="870.0" y="610.0" font-size="18" fill="#5a6472" text-anchor="middle" font-weight="400" font-style="normal">60</text>
+<text x="495.0" y="642.0" font-size="19" fill="#5a6472" text-anchor="middle" font-weight="400" font-style="normal">N (multiply the sum by N!)</text>
+<polyline points="120.0,231.9 133.9,249.8 147.8,263.5 161.7,274.2 175.6,282.9 189.4,290.1 203.3,296.1 217.2,301.2 231.1,305.6 245.0,309.5 258.9,312.8 272.8,315.8 286.7,318.5 300.6,320.9 314.4,323.0 328.3,325.0 342.2,326.8 356.1,328.4 370.0,329.9 383.9,331.3 397.8,332.5 411.7,333.7 425.6,334.8 439.4,335.8 453.3,336.8 467.2,337.7 481.1,338.5 495.0,339.3 508.9,340.1 522.8,340.8 536.7,341.4 550.6,342.1 564.4,342.7 578.3,343.2 592.2,343.8 606.1,344.3 620.0,344.8 633.9,345.2 647.8,345.7 661.7,346.1 675.6,346.5 689.4,346.9 703.3,347.3 717.2,347.6 731.1,348.0 745.0,348.3 758.9,348.6 772.8,348.9 786.7,349.2 800.6,349.5 814.4,349.8 828.3,350.0 842.2,350.3 856.1,350.5 870.0,350.8" fill="none" stroke="#5a6472" stroke-width="2.5" stroke-dasharray="7 6"/>
+<polyline points="120.0,385.5 175.6,458.8 203.3,478.0 258.9,502.5 286.7,510.8 342.2,523.1 425.6,535.0 453.3,537.9 536.7,544.8 592.2,548.3 620.0,549.8 675.6,552.4 758.9,555.5 842.2,558.0 870.0,558.7" fill="none" stroke="#2148b8" stroke-width="2.5"/>
+<circle cx="120.0" cy="385.5" r="3.5" fill="#2148b8"/>
+<circle cx="175.6" cy="458.8" r="3.5" fill="#2148b8"/>
+<circle cx="203.3" cy="478.0" r="3.5" fill="#2148b8"/>
+<circle cx="258.9" cy="502.5" r="3.5" fill="#2148b8"/>
+<circle cx="286.7" cy="510.8" r="3.5" fill="#2148b8"/>
+<circle cx="342.2" cy="523.1" r="3.5" fill="#2148b8"/>
+<circle cx="425.6" cy="535.0" r="3.5" fill="#2148b8"/>
+<circle cx="453.3" cy="537.9" r="3.5" fill="#2148b8"/>
+<circle cx="536.7" cy="544.8" r="3.5" fill="#2148b8"/>
+<circle cx="592.2" cy="548.3" r="3.5" fill="#2148b8"/>
+<circle cx="620.0" cy="549.8" r="3.5" fill="#2148b8"/>
+<circle cx="675.6" cy="552.4" r="3.5" fill="#2148b8"/>
+<circle cx="758.9" cy="555.5" r="3.5" fill="#2148b8"/>
+<circle cx="842.2" cy="558.0" r="3.5" fill="#2148b8"/>
+<circle cx="870.0" cy="558.7" r="3.5" fill="#2148b8"/>
+<circle cx="120.0" cy="423.5" r="6" fill="#2f6b4f"/>
+<circle cx="133.9" cy="344.6" r="5" fill="#ffffff" stroke="#5a6472" stroke-width="2"/>
+<circle cx="147.8" cy="416.5" r="5" fill="#ffffff" stroke="#5a6472" stroke-width="2"/>
+<circle cx="161.7" cy="398.2" r="5" fill="#ffffff" stroke="#5a6472" stroke-width="2"/>
+<circle cx="175.6" cy="481.7" r="6" fill="#2f6b4f"/>
+<circle cx="189.4" cy="358.6" r="5" fill="#ffffff" stroke="#5a6472" stroke-width="2"/>
+<circle cx="203.3" cy="503.7" r="6" fill="#2f6b4f"/>
+<circle cx="217.2" cy="448.3" r="5" fill="#ffffff" stroke="#5a6472" stroke-width="2"/>
+<circle cx="231.1" cy="456.1" r="5" fill="#ffffff" stroke="#5a6472" stroke-width="2"/>
+<circle cx="245.0" cy="441.9" r="5" fill="#ffffff" stroke="#5a6472" stroke-width="2"/>
+<circle cx="258.9" cy="520.8" r="6" fill="#2f6b4f"/>
+<circle cx="272.8" cy="433.8" r="5" fill="#ffffff" stroke="#5a6472" stroke-width="2"/>
+<circle cx="286.7" cy="527.7" r="6" fill="#2f6b4f"/>
+<circle cx="300.6" cy="446.7" r="5" fill="#ffffff" stroke="#5a6472" stroke-width="2"/>
+<circle cx="314.4" cy="494.3" r="5" fill="#ffffff" stroke="#5a6472" stroke-width="2"/>
+<circle cx="328.3" cy="499.8" r="5" fill="#ffffff" stroke="#5a6472" stroke-width="2"/>
+<circle cx="342.2" cy="536.3" r="6" fill="#2f6b4f"/>
+<circle cx="356.1" cy="434.4" r="5" fill="#ffffff" stroke="#5a6472" stroke-width="2"/>
+<circle cx="370.0" cy="525.7" r="5" fill="#ffffff" stroke="#5a6472" stroke-width="2"/>
+<circle cx="383.9" cy="511.3" r="5" fill="#ffffff" stroke="#5a6472" stroke-width="2"/>
+<circle cx="397.8" cy="512.8" r="5" fill="#ffffff" stroke="#5a6472" stroke-width="2"/>
+<circle cx="411.7" cy="486.7" r="5" fill="#ffffff" stroke="#5a6472" stroke-width="2"/>
+<circle cx="425.6" cy="546.4" r="6" fill="#2f6b4f"/>
+<circle cx="439.4" cy="464.3" r="5" fill="#ffffff" stroke="#5a6472" stroke-width="2"/>
+<circle cx="453.3" cy="549.6" r="6" fill="#2f6b4f"/>
+<circle cx="467.2" cy="497.7" r="5" fill="#ffffff" stroke="#5a6472" stroke-width="2"/>
+<circle cx="481.1" cy="526.3" r="5" fill="#ffffff" stroke="#5a6472" stroke-width="2"/>
+<circle cx="495.0" cy="527.9" r="5" fill="#ffffff" stroke="#5a6472" stroke-width="2"/>
+<circle cx="508.9" cy="527.8" r="5" fill="#ffffff" stroke="#5a6472" stroke-width="2"/>
+<circle cx="522.8" cy="471.8" r="5" fill="#ffffff" stroke="#5a6472" stroke-width="2"/>
+<circle cx="536.7" cy="555.5" r="6" fill="#2f6b4f"/>
+<circle cx="550.6" cy="533.5" r="5" fill="#ffffff" stroke="#5a6472" stroke-width="2"/>
+<circle cx="564.4" cy="533.7" r="5" fill="#ffffff" stroke="#5a6472" stroke-width="2"/>
+<circle cx="578.3" cy="493.4" r="5" fill="#ffffff" stroke="#5a6472" stroke-width="2"/>
+<circle cx="592.2" cy="557.0" r="6" fill="#2f6b4f"/>
+<circle cx="606.1" cy="497.6" r="5" fill="#ffffff" stroke="#5a6472" stroke-width="2"/>
+<circle cx="620.0" cy="558.6" r="6" fill="#2f6b4f"/>
+<circle cx="633.9" cy="520.0" r="5" fill="#ffffff" stroke="#5a6472" stroke-width="2"/>
+<circle cx="647.8" cy="521.8" r="5" fill="#ffffff" stroke="#5a6472" stroke-width="2"/>
+<circle cx="661.7" cy="542.2" r="5" fill="#ffffff" stroke="#5a6472" stroke-width="2"/>
+<circle cx="675.6" cy="559.8" r="6" fill="#2f6b4f"/>
+<circle cx="689.4" cy="489.8" r="5" fill="#ffffff" stroke="#5a6472" stroke-width="2"/>
+<circle cx="703.3" cy="552.6" r="5" fill="#ffffff" stroke="#5a6472" stroke-width="2"/>
+<circle cx="717.2" cy="527.7" r="5" fill="#ffffff" stroke="#5a6472" stroke-width="2"/>
+<circle cx="731.1" cy="545.3" r="5" fill="#ffffff" stroke="#5a6472" stroke-width="2"/>
+<circle cx="745.0" cy="530.0" r="5" fill="#ffffff" stroke="#5a6472" stroke-width="2"/>
+<circle cx="758.9" cy="562.6" r="6" fill="#2f6b4f"/>
+<circle cx="772.8" cy="515.7" r="5" fill="#ffffff" stroke="#5a6472" stroke-width="2"/>
+<circle cx="786.7" cy="547.6" r="5" fill="#ffffff" stroke="#5a6472" stroke-width="2"/>
+<circle cx="800.6" cy="518.0" r="5" fill="#ffffff" stroke="#5a6472" stroke-width="2"/>
+<circle cx="814.4" cy="549.3" r="5" fill="#ffffff" stroke="#5a6472" stroke-width="2"/>
+<circle cx="828.3" cy="550.1" r="5" fill="#ffffff" stroke="#5a6472" stroke-width="2"/>
+<circle cx="842.2" cy="564.0" r="6" fill="#2f6b4f"/>
+<circle cx="856.1" cy="493.8" r="5" fill="#ffffff" stroke="#5a6472" stroke-width="2"/>
+<circle cx="870.0" cy="565.4" r="6" fill="#2f6b4f"/>
+<text x="888.0" y="157.0" font-size="19" fill="#1c2430" text-anchor="start" font-weight="400" font-style="normal">1, the next whole number</text>
+<text x="888.0" y="346.8" font-size="19" fill="#5a6472" text-anchor="start" font-weight="400" font-style="normal">First proof's bound</text>
+<text x="888.0" y="370.8" font-size="17" fill="#5a6472" text-anchor="start" font-weight="400" font-style="italic">1/2 + 1/(N+1) + 1/N</text>
+<text x="888.0" y="520.7" font-size="19" fill="#2148b8" text-anchor="start" font-weight="400" font-style="normal">Shorter proof's bound</text>
+<text x="888.0" y="544.7" font-size="17" fill="#2148b8" text-anchor="start" font-weight="400" font-style="italic">2/(N+1) + 1/N, N+1 prime</text>
+<circle cx="896" cy="451.0" r="6" fill="#2f6b4f"/>
+<text x="910.0" y="457.0" font-size="18" fill="#1c2430" text-anchor="start" font-weight="400" font-style="normal">tail T, N+1 prime</text>
+<circle cx="896" cy="485.4" r="5" fill="#ffffff" stroke="#5a6472" stroke-width="2"/>
+<text x="910.0" y="491.4" font-size="18" fill="#5a6472" text-anchor="start" font-weight="400" font-style="normal">tail T, other N</text>
+</svg>

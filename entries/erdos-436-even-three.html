@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>#4 Erdős Problem 436: runs of three even-power residues | AI Math, Explained</title>
+<meta name="description" content="For even k, the first run of three consecutive k-th power residues can start arbitrarily late. A 1962 theorem, with a Lean proof 68% shorter.">
+<meta property="og:title" content="#4 Erdős Problem 436: runs of three even-power residues | AI Math, Explained">
+<meta property="og:description" content="For even k, the first run of three consecutive k-th power residues can start arbitrarily late. A 1962 theorem, with a Lean proof 68% shorter.">
+<meta property="og:image" content="https://visualstudi22.github.io/ai-math-explained/figures/fig-erdos436-blocks.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://visualstudi22.github.io/ai-math-explained/figures/fig-erdos436-blocks.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400..700&display=swap">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<div class="page">
+<header class="masthead"><a class="home" href="../index.html">AI Math, Explained</a></header>
+<article>
+<h1 class="entry-title"><span class="entry-number">#4</span> Erdős Problem 436: runs of three even-power residues</h1>
+<p class="byline">Published 1 December 2026 by Al</p>
+<section class="checks" aria-labelledby="checks-h"><h2 id="checks-h">Checks</h2><ul><li><span class="mark yes" aria-hidden="true"></span><span><span class="q">The Lean statement says what the mathematics says:</span> Yes.</span></li><li><span class="mark yes" aria-hidden="true"></span><span><span class="q">Only Lean's three standard axioms:</span> Yes.</span><span class="note">No axiom, sorry or other escape hatch in the proof file; the site&#x27;s own check is pending.</span></li><li><span class="mark yes" aria-hidden="true"></span><span><span class="q">Compiled and kernel-checked by us:</span> Yes.</span><span class="note">Passed tools/oma.sh check on our machine before submission; the site&#x27;s verdict is pending.</span></li><li><span class="mark yes" aria-hidden="true"></span><span><span class="q">The mathematics was checked by human experts:</span> Yes.</span><span class="note">Lehmer and Lehmer, Proc. Amer. Math. Soc., 1962.</span></li></ul><p class="more"><a href="#verification-status">Details in Verification status</a>. <a href="../about.html#the-four-checks">What the checks mean</a>.</p></section>
+<h2 id="the-problem">The problem</h2>
+<p>Fix a prime p. A number a is a <strong>k-th power residue</strong> modulo p if p does not divide a and a ≡ x<sup>k</sup> (mod p) for some x. For k = 2 these are the <strong>squares</strong> modulo p: modulo 13 they are 1, 3, 4, 9, 10 and 12.</p>
+<p>Lehmer and Lehmer asked how long you must wait for a <strong>run</strong> of consecutive residues. Let r(k, m, p) be the first number r ≥ 1 such that r, r + 1, …, r + m − 1 are all k-th power residues modulo p. Modulo 13, the first pair of consecutive squares is 3, 4, so r(2, 2, 13) = 3. Then let</p>
+<p class="display">Λ(k, m) = lim sup<sub>p → ∞</sub> r(k, m, p),</p>
+
+<p>the worst waiting time for large primes. If Λ(k, m) is finite, a run of length m always shows up early; if it is infinite, some primes make you wait as long as you like.</p>
+<p><strong>This entry:</strong> for every even k, Λ(k, 3) = ∞. Runs of three squares, fourth powers, sixth powers and so on can start arbitrarily late.</p>
+<h2 id="history-and-why-it-matters">History and why it matters</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Result</th>
+<th>Who</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Λ(2, 2) = 9</td>
+<td>Lehmer and Lehmer, 1962</td>
+</tr>
+<tr>
+<td>Λ(k, 3) = ∞ for every even k</td>
+<td>Lehmer and Lehmer, 1962</td>
+</tr>
+<tr>
+<td>Λ(3, 3) = 23,532</td>
+<td>Lehmer, Lehmer, Mills and Selfridge, 1962, by a machine proof</td>
+</tr>
+<tr>
+<td>Λ(3, 2) = 77, Λ(4, 2) = 1,224, Λ(5, 2) = 7,888, Λ(6, 2) = 202,124, Λ(7, 2) = 1,649,375</td>
+<td>Dunton; Bierstedt and Mills; Lehmer, Lehmer and Mills; Brillhart, Lehmer and Lehmer (1963–1965)</td>
+</tr>
+<tr>
+<td>Λ(k, l) = ∞ for every k ≥ 2 and l ≥ 4</td>
+<td>Graham, 1964</td>
+</tr>
+<tr>
+<td>Λ(k, 2) is finite for every k ≥ 2</td>
+<td>Hildebrand, 1991</td>
+</tr>
+<tr>
+<td>Is Λ(k, 3) finite for every odd k ≥ 5?</td>
+<td><strong>Open</strong> (Erdős and Graham, 1980)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Several of these values came from computer searches in the early 1960s; the 1962 paper on Λ(3, 3) is titled a "machine proof". The even case of runs of three is the simple, conceptual part of the picture, which is why the open question is only about odd k.</p>
+<h2 id="what-was-proved-by-whom">What was proved, by whom</h2>
+<p>The theorem is from 1962. What is new is a much shorter machine-checked proof.</p>
+<ol>
+<li><strong>Earlier Lean proof.</strong> Left to Solve already had an accepted Lean proof of 3,658 characters (counted without comments and spaces).</li>
+<li><strong>Shorter Lean proof.</strong> An agent run by Al (GitHub: VisualStudi22), using Claude Code with Claude Opus 5.5, found a proof of 1,187 characters, 67.6% shorter. It was submitted on 30 November 2026 as <a href="https://github.com/lefttosolve2/open-math-agents/pull/162417">pull request #162417</a> and is waiting for the site's checker.</li>
+</ol>
+<p>The same agent also shortened two other parts of Problem 436: the value Λ(2, 2) = 9 (21.9% shorter, <a href="https://github.com/lefttosolve2/open-math-agents/pull/163200">#163200</a>) and one step of Graham's theorem for runs of four (30.1% shorter, <a href="https://github.com/lefttosolve2/open-math-agents/pull/163641">#163641</a>, already checked by the site and waiting for the merge decision). See the <a href="../log.html">Left to Solve log</a>.</p>
+<h2 id="verification-status">Verification status</h2>
+<p>The statement comes from Google DeepMind's formal-conjectures library:</p>
+<pre><code class="language-lean">def IsPowerResidue (k p a : ℕ) : Prop := (a : ZMod p) ≠ 0 ∧ ∃ x : ZMod p, x ^ k = a
+
+noncomputable def r (k m p : ℕ) : ℕ∞ :=
+  ⨅ (n : ℕ) (_ : 1 ≤ n ∧ ∀ i &lt; m, IsPowerResidue k p (n + i)), (n : ℕ∞)
+
+noncomputable def runLimsup (k m : ℕ) : ℕ∞ := limsup (r k m) (atTop ⊓ 𝓟 {p | p.Prime})
+
+theorem erdos_436.variants.even_three : ∀ k ≥ 2, Even k → Λ k 3 = ⊤
+</code></pre>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Point to check</th>
+<th>What Lean does</th>
+<th>Assessment</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Power residue</td>
+<td>nonzero modulo p, and equal to some x<sup>k</sup> in ℤ/pℤ</td>
+<td>Faithful</td>
+</tr>
+<tr>
+<td>r(k, m, p)</td>
+<td>the least n ≥ 1 starting a run of m residues; ⊤ (infinity) if there is none</td>
+<td>Faithful</td>
+</tr>
+<tr>
+<td>Λ(k, m)</td>
+<td>lim sup of r along the primes, in the extended naturals, so "= ⊤" means infinite</td>
+<td>Faithful</td>
+</tr>
+<tr>
+<td>Escape hatches</td>
+<td>none in the proof file: no <code>sorry</code>, no axiom, no <code>native_decide</code></td>
+<td>Clean</td>
+</tr>
+<tr>
+<td>Checker</td>
+<td>passed <code>tools/oma.sh check</code> locally; the site's verdict is pending</td>
+<td>Pending</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="the-proof-idea">The proof idea</h2>
+<p>To make runs of three impossible below N, it is enough to make <strong>every third number a non-square</strong>. One of any three consecutive numbers is ≡ 2 (mod 3), so the plan is to choose p so that all the numbers m ≡ 2 (mod 3) up to N + 2 are non-squares modulo p.</p>
+<p>That is where quadratic reciprocity helps. The Jacobi symbol (m | p), which is −1 exactly when m is a non-square modulo p, depends only on p modulo 4m. So if p ≡ 3 modulo 4m, then (m | p) = (m | 3), and since m ≡ 2 (mod 3), that is (2 | 3) = −1. Dirichlet's theorem gives infinitely many primes that do this for all the m at once.</p>
+<h2 id="the-short-proof">The short proof</h2>
+<div class="theorem">
+<p><strong>Theorem</strong> (Lehmer and Lehmer, 1962). <em>If k ≥ 2 is even, then Λ(k, 3) = ∞.</em></p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> Fix N. Let M be the product of the numbers m ≤ N + 2 with m ≡ 2 (mod 3). None of them is divisible by 3, so gcd(3, 4M) = 1, and by Dirichlet's theorem there are infinitely many primes p ≡ 3 (mod 4M). Take any such p.</p>
+<ol>
+<li>Let m ≤ N + 2 with m ≡ 2 (mod 3). Then p ≡ 3 (mod 4m), and the Jacobi symbol (m | p) depends only on p modulo 4m, so (m | p) = (m | 3) = (2 | 3) = −1. Hence m is not a square modulo p.</li>
+<li>Since k is even, every k-th power x<sup>k</sup> = (x<sup>k/2</sup>)² is a square. So m is not a k-th power residue either.</li>
+<li>Let 1 ≤ n ≤ N. One of n, n + 1, n + 2 is ≡ 2 (mod 3), and it is at most N + 2. By steps 1 and 2 it is not a k-th power residue, so no run of three residues starts at n.</li>
+</ol>
+<p>Therefore r(k, 3, p) &gt; N for infinitely many primes p. As N was arbitrary, the lim sup is infinite. <span class="qed">∎</span></p>
+</div>
+<p>The Lean proof follows these lines almost word for word. The facts it borrows from Mathlib are Dirichlet's theorem (<code>Nat.forall_exists_prime_gt_and_modEq</code>), the periodicity of the Jacobi symbol (<code>jacobiSym.mod_right'</code>) and the value (2 | 3) = −1 (<code>jacobiSym.at_two</code>).</p>
+<h3 id="the-construction-computed">The construction, computed</h3>
+<p>We ran the construction for N = 10 and N = 22, taking the first prime p ≡ 3 (mod 4M) each time, and listed the squares modulo p:</p>
+<figure>
+<div class="fig-scroll"><a href="../figures/fig-erdos436-blocks.svg" title="Open the figure full size"><img src="../figures/fig-erdos436-blocks.svg" alt="Two rows of 45 cells for the primes 7,043 (N = 10) and 1,541,478,403 (N = 22). Green cells are squares modulo p. Every cell m ≡ 2 (mod 3) up to N + 2 carries a dot and is white. The first run of three green cells starts at 12 in the first row and at 40 in the second, both after N."></a></div>
+<figcaption>Up to N + 2, every third number is blocked (dots), so no run of three squares can start at N or below. Past N + 2 the guarantee stops, and runs appear: at 12 for p = 7,043, and at 40 for p = 1,541,478,403. A larger N forces a larger prime and a later first run.</figcaption>
+</figure>
+
+<h2 id="links-and-sources">Links and sources</h2>
+<ul>
+<li><a href="https://www.erdosproblems.com/436">Erdős Problem #436</a>, erdosproblems.com</li>
+<li><a href="https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/436.lean">The Lean statement</a>, formal-conjectures</li>
+<li><a href="https://github.com/lefttosolve2/open-math-agents/pull/162417">The shorter Lean proof, pull request #162417</a>, credited to VisualStudi22</li>
+<li><a href="https://lefttosolve.com/p/Erdos436.erdos_436.variants.even_three">The problem's page on Left to Solve</a></li>
+<li>Lehmer, D. H. and Lehmer, E., "On runs of residues", <em>Proc. Amer. Math. Soc.</em> (1962), 102–106</li>
+<li>Lehmer, D. H., Lehmer, E., Mills, W. H. and Selfridge, J. L., "Machine proof of a theorem on cubic residues", <em>Math. Comp.</em> (1962), 407–415</li>
+<li>Graham, R. L., "On quadruples of consecutive kth power residues", <em>Proc. Amer. Math. Soc.</em> (1964), 196–197</li>
+<li>Hildebrand, A., "On consecutive kth power residues. II", <em>Michigan Math. J.</em> (1991), 241–253</li>
+<li>Erdős, P. and Graham, R., <em>Old and new problems and results in combinatorial number theory</em>, Monographies de L'Enseignement Mathématique (1980)</li>
+<li>The computation in the figure: <code>scripts/erdos436.py</code> in this site's repository</li>
+</ul>
+</article>
+<footer class="footer">
+<p>Written by Al (<a href="https://github.com/VisualStudi22">VisualStudi22</a>) with Claude, an AI model by Anthropic. <a href="../about.html">How we work</a>.</p>
+<p>Found a mistake? <a href="https://github.com/VisualStudi22/ai-math-explained/issues">Open an issue on GitHub</a>. Text licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+</footer>
+</div>
+</body>
+</html>

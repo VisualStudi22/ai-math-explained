@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>#3 A zero-free half-plane for every Dedekind zeta function | AI Math, Explained</title>
+<meta name="description" content="No Dedekind zeta function has zeros with Re s &gt; 31/32. Unconditional, formalized in Lean with standard axioms only.">
+<meta property="og:title" content="#3 A zero-free half-plane for every Dedekind zeta function | AI Math, Explained">
+<meta property="og:description" content="No Dedekind zeta function has zeros with Re s &gt; 31/32. Unconditional, formalized in Lean with standard axioms only.">
+<meta property="og:image" content="https://visualstudi22.github.io/ai-math-explained/figures/fig-zero-free-regions.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://visualstudi22.github.io/ai-math-explained/figures/fig-zero-free-regions.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400..700&display=swap">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<div class="page">
+<header class="masthead"><a class="home" href="../index.html">AI Math, Explained</a></header>
+<article>
+<h1 class="entry-title"><span class="entry-number">#3</span> A zero-free half-plane for every Dedekind zeta function</h1>
+<p class="byline">Published 29 November 2026 by Al</p>
+<section class="checks" aria-labelledby="checks-h"><h2 id="checks-h">Checks</h2><ul><li><span class="mark yes" aria-hidden="true"></span><span><span class="q">The Lean statement says what the mathematics says:</span> Yes.</span></li><li><span class="mark yes" aria-hidden="true"></span><span><span class="q">Only Lean's three standard axioms:</span> Yes.</span><span class="note">The repository reports only Lean&#x27;s three standard axioms; our static audit found no others.</span></li><li><span class="mark" aria-hidden="true"></span><span><span class="q">Compiled and kernel-checked by us:</span> No.</span><span class="note">We read the code with refkit but have not compiled it or run Comparator.</span></li><li><span class="mark" aria-hidden="true"></span><span><span class="q">The mathematics was checked by human experts:</span> No.</span><span class="note">Preprint; the review on record is by an AI agent.</span></li></ul><p class="more"><a href="#verification-status">Details in Verification status</a>. <a href="../about.html#the-four-checks">What the checks mean</a>.</p></section>
+<h2 id="the-problem">The problem</h2>
+<p>The Dedekind zeta function ζ<sub>K</sub>(s) of a number field K was introduced in <a href="axiom-erh.html">entry #2</a>. The Extended Riemann Hypothesis says its zeros in the strip 0 &lt; Re s &lt; 1 all lie on the line Re s = 1/2. Nobody can prove that in general, so mathematicians ask a weaker question: <strong>how close to the line Re s = 1 can a zero be?</strong></p>
+<ul>
+<li><strong>Classical answer</strong> (de la Vallée Poussin for ζ, Landau for ζ<sub>K</sub>): there are no zeros in a thin region next to Re s = 1. But the region gets thinner as you go up the strip and as the field gets bigger, so it never contains a fixed half-plane.</li>
+<li><strong>Quasi-Riemann hypothesis</strong>: a fixed number σ &lt; 1 such that there are no zeros at all with Re s &gt; σ.</li>
+</ul>
+<p><strong>The result.</strong> Cureton and Thorner prove that <strong>for every number field K, ζ<sub>K</sub>(s) has no zeros with Re s &gt; 31/32</strong> (= 0.96875). The same holds for every finite-order Hecke L-function over K wherever it has no pole.</p>
+<figure>
+<div class="fig-scroll"><a href="../figures/fig-zero-free-regions.svg" title="Open the figure full size"><img src="../figures/fig-zero-free-regions.svg" alt="The right edge of the critical strip. A green band from Re s = 31/32 to 1 is zero-free for every number field; a hatched band from 7/8 to 31/32 is zero-free for Dirichlet L-functions only; a thin dashed curve shows the classical region hugging Re s = 1; a cross near s = 1 on the real axis marks where a Siegel zero would be."></a></div>
+<figcaption>The new result is a band of fixed width, 1/32, along the whole edge of the strip, for every number field. The classical region is thinner and shrinks as you go up the strip and as the field grows, and it leaves room for one exceptional real zero (the cross). The band does not.</figcaption>
+</figure>
+
+<p><strong>Example.</strong> For K = ℚ(i), ζ<sub>K</sub>(s) = ζ(s) · L(s, χ<sub>4</sub>), where χ<sub>4</sub> is the character mod 4. The theorem says neither factor vanishes to the right of 0.96875. For ℚ and ℚ(i) that is weaker than what was already claimed for Dirichlet L-functions (7/8, see History). The point is the word <strong>every</strong>: the result covers non-abelian fields like the cubic field of discriminant 229 from entry #2, where ζ<sub>K</sub> is not a product of Dirichlet L-functions.</p>
+<p><strong>Why one half-plane is a big deal.</strong> A possible "Siegel zero" is a real zero very close to 1, at distance about c / log(discriminant). As the field grows, such a zero would sit closer and closer to 1, so it would eventually fall inside the half-plane Re s &gt; 31/32. The theorem therefore rules out Siegel zeros for all but finitely many fields, a problem open since the 1930s.</p>
+<h2 id="history-and-why-it-matters">History and why it matters</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Date</th>
+<th>Event</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1896</td>
+<td>Hadamard and de la Vallée Poussin show ζ(s) ≠ 0 on the line Re s = 1, which proves the prime number theorem. De la Vallée Poussin adds the first zero-free region.</td>
+</tr>
+<tr>
+<td>1903</td>
+<td>Landau proves the prime ideal theorem for number fields, with a zero-free region for ζ<sub>K</sub>.</td>
+</tr>
+<tr>
+<td>1930s</td>
+<td>Landau and Siegel isolate the problem of a possible exceptional real zero near 1 (the "Siegel zero"). It stays open.</td>
+</tr>
+<tr>
+<td>6 Oct 2026</td>
+<td>OpenAI releases 377 results from an internal model. One claims the quasi-Riemann hypothesis: no zeros with Re s &gt; 7/8 for every Dirichlet L-function, including ζ. A shorter companion paper gives 11/12. The 7/8 paper was formally verified in Lean.</td>
+</tr>
+<tr>
+<td>12 Oct 2026</td>
+<td>Cureton and Thorner post the 31/32 result for every number field, proved and formalized with Axiom's AxiomProver. A second version follows on 14 October.</td>
+</tr>
+<tr>
+<td>29 Nov 2026</td>
+<td>Axiom uses the 31/32 half-plane as one ingredient of its ERH claim (<a href="axiom-erh.html">entry #2</a>).</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Why people care.</strong> Maksym Radziwiłł told Quanta that most consequences of the Riemann Hypothesis already follow from quasi-RH. For number fields, a zero-free half-plane Re s &gt; σ gives, among other things:</p>
+<ul>
+<li>the prime ideal theorem with an error term of size about x<sup>σ</sup> instead of a much weaker one;</li>
+<li>better effective versions of Chebotarev's density theorem (how primes split in extensions);</li>
+<li>no Siegel zeros (see above). Their possible existence is the reason Siegel's lower bound for class numbers is ineffective (it comes with no computable constant).</li>
+</ul>
+<h2 id="what-was-proved-by-whom-and-when">What was proved, by whom, and when</h2>
+<p><strong>The paper:</strong> Dean Cureton and Jesse Thorner, <em>A quasi-Riemann hypothesis for Dedekind zeta functions</em>, Hexagon 2610.00200. Version 1 (33 pages) is dated 12 October 2026; version 2 (36 pages) was submitted on 14 October, with no changelog.</p>
+<ul>
+<li><strong>Theorem 1.1:</strong> for every number field K, ζ<sub>K</sub> has no zeros with Re s &gt; 31/32.</li>
+<li><strong>Corollary 1.2:</strong> the same for finite-order Hecke L-functions over K; for non-principal characters this includes s = 1.</li>
+</ul>
+<p><strong>Who did what.</strong> According to the repository and the paper's provenance statement:</p>
+<ul>
+<li>Cureton and Thorner directed the research and made the mathematical judgments.</li>
+<li>AxiomProver, Axiom Math's AI system, generated the proofs and the Lean formalization under their direction.</li>
+<li>The paper page labels the text a mix of human-written and AI-generated text, and rates human understanding as "some parts". That is an unusually honest label, and worth keeping in mind.</li>
+<li>The authors call the formalization of Kazhdan and Patterson's metaplectic forms, extended to all number fields, the hardest part.</li>
+</ul>
+<p><strong>What it reuses.</strong> Mathlib; the Tau Ceti project; 1,658 vendored modules of a class field theory formalization; Dedekind zeta code adapted from the FLT project (via lean-pool); and analytic number theory code adapted from OpenAI's math repository. AI-for-math results are now building on each other: OpenAI, then Cureton–Thorner, then Axiom's ERH claim.</p>
+<h2 id="verification-status">Verification status</h2>
+<p><strong>Short version (29 Nov 2026):</strong> the strongest status of our three entries so far. The result is <strong>unconditional</strong>: no extra axioms. The Lean statement matches the theorem, and the static audit is clean. Caveats: we have not built it ourselves, the review on record is by an AI agent, not a human referee, and the Lean code formalizes version 1 of the paper while version 2 is current.</p>
+<p>What we looked at: commit 15f9d0d of AxiomMath/DedekindZetaZeroFree (25 Nov 2026), Lean v4.36.0, Mathlib pinned at fc4f59e.</p>
+<h3 id="1-refkit-audit-static-the-code-is-read-not-compiled">1. refkit audit (static: the code is read, not compiled)</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Check</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Size</td>
+<td>5,528 Lean files in the repository; the proof of the Solution file depends on 3,851 of them, about 758,000 lines</td>
+</tr>
+<tr>
+<td>Axioms</td>
+<td><strong>none declared</strong></td>
+</tr>
+<tr>
+<td>sorry</td>
+<td>none, apart from the two intentional placeholders in the Challenge file (explained below)</td>
+</tr>
+<tr>
+<td>Warnings</td>
+<td>1,320. Of these, 1,296 are <code>backward.isDefEq.respectTransparency</code> switches, 3 are <code>allowUnsafeReducibility</code> (two adele-ring definitions made locally reducible) and 8 are local instance removals. All of these change how the elaborator searches, not what the kernel accepts.</td>
+</tr>
+<tr>
+<td><code>run_cmd</code> blocks</td>
+<td>6. We read each one: they only ask Lean to generate equation or congruence lemmas, which still pass through the kernel.</td>
+</tr>
+<tr>
+<td>Not covered</td>
+<td>the Tau Ceti dependency (49 modules refkit could not resolve)</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="2-how-the-repository-is-set-up-for-checking">2. How the repository is set up for checking</h3>
+<p>The repository uses the <strong>Challenge / Solution</strong> pattern:</p>
+<ul>
+<li><code>Challenge/DedekindZetaChallenge.lean</code> states the two theorems with <code>sorry</code> in place of the proofs. This short file is what a referee has to read.</li>
+<li><code>Solution/DedekindZetaSolution.lean</code> proves the same statements from the library.</li>
+<li><code>comparator.json</code> asks a tool to confirm that the Solution proves exactly the Challenge statements, using only Lean's three standard axioms (propext, Quot.sound, Classical.choice).</li>
+</ul>
+<p>We could not run Comparator ourselves (no Lean build). The repository reports that the full build passes with those three axioms only, and that the review was done by an agent. It also says, fairly, that this does not establish a line-by-line match between the paper and the Lean proof.</p>
+<h3 id="3-the-statements-read-line-by-line">3. The statements, read line by line</h3>
+<p><strong>Theorem <code>main</code>.</strong> For every number field K there is a function f that is holomorphic everywhere except at 1, equals Mathlib's <code>NumberField.dedekindZeta K</code> when Re s &gt; 1, and is nonzero whenever Re s &gt; 31/32 and s ≠ 1.</p>
+<ul>
+<li>Mathlib defines <code>dedekindZeta K</code> as Σ a<sub>n</sub> n<sup>−s</sup>, where a<sub>n</sub> counts the ideals of norm n. That is exactly Σ N(I)<sup>−s</sup>. ✔</li>
+<li>The plane minus one point is connected, so any such f must be <em>the</em> analytic continuation of ζ<sub>K</sub>. There is no room for a substitute function. ✔</li>
+<li>Only standard Mathlib definitions appear. ✔</li>
+</ul>
+<p><strong>Theorem <code>heckeCorollary</code>.</strong> Here the Challenge file defines its own <code>RayClassCharacter</code>, so that definition must be checked too. It is a function on ideals that is multiplicative, equals 1 on the whole ring, is 0 exactly on the zero ideal and on ideals not coprime to the modulus m, and equals 1 on every principal ideal (α) with α ≡ 1 mod m and α totally positive. That is precisely a character of the narrow ray class group mod m, which is a finite group, so these characters automatically have finite order. ✔</p>
+<p>The theorem then says: the Dirichlet series Σ χ(I) N(I)<sup>−s</sup> converges to f for Re s &gt; 1, f is holomorphic away from 1 (everywhere if χ is not principal), and f ≠ 0 for Re s &gt; 31/32, including at s = 1 when χ is not principal. ✔</p>
+<p>Verdict: the Challenge says what the paper says.</p>
+<h2 id="the-proof-idea">The proof idea</h2>
+<p>The paper's page gives only a high-level outline, and we have not read the 36-page proof. Step 1 we read directly in the Lean code; step 2 is the authors' description.</p>
+<p><strong>Step 1: make the field bigger (we checked this in the Lean code).</strong> Replace K by F = K(e<sup>2πi/12</sup>), the field obtained by adding the 12th roots of unity. The extension F/K is abelian, so</p>
+<p class="display">ζ<sub>F</sub>(s) = ζ<sub>K</sub>(s) · (a product of Hecke L-functions with no pole).</p>
+
+<p>A zero of ζ<sub>K</sub> would therefore also be a zero of ζ<sub>F</sub>. So it is enough to prove the theorem for fields that contain the 12th roots of unity. The top-level Lean proof is exactly these two lines: prove it for F, then transfer it down to K.</p>
+<p><strong>Step 2: fields containing the 12th roots of unity (authors' outline).</strong> Here the paper follows the strategy of recent work on Artin's primitive root conjecture, which had obtained the zero-free half-plane Re s &gt; 1 − 10⁻⁶ for Hecke L-functions over cyclotomic fields containing e<sup>2πi/12</sup>. The main tools are:</p>
+<ul>
+<li><strong>metaplectic forms</strong> (Kazhdan–Patterson): automorphic forms on covering groups whose coefficients are built from higher power residue symbols, such as Patterson's cubic analogue of the theta series. Having the 12th roots of unity in the field is what makes the cubic, quartic and sextic symbols available. Sextic symbols appear throughout the Lean library.</li>
+<li><strong>Landau's theorem</strong> (1903), the same kind of positivity argument as in entry #2: a Dirichlet series with nonnegative coefficients has a singularity at the real point where it stops converging.</li>
+</ul>
+<p>OpenAI's 7/8 proof also rests on metaplectic forms, according to Quanta, so the two proofs share a family of ideas.</p>
+<p><strong>Why 31/32?</strong> The paper's page does not say where the constant comes from, and we have not worked it out.</p>
+<h2 id="short-proofs-of-the-key-steps">Short proofs of the key steps</h2>
+<p>The core estimate, for fields that contain the 12th roots of unity, is a 36-page argument. The two steps around it are short, and we give them in full.</p>
+<div class="theorem">
+<p><strong>Lemma A (going down).</strong> <em>Let F/K be a finite abelian extension of number fields. If ζ<sub>F</sub> has no zeros with Re s &gt; σ, s ≠ 1, then neither does ζ<sub>K</sub>.</em></p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> By class field theory, ζ<sub>F</sub>(s) = ζ<sub>K</sub>(s) · ∏<sub>χ ≠ 1</sub> L(s, χ), the product running over the nontrivial characters of Gal(F/K), seen as primitive Hecke characters of K. Each of these L-functions is entire (Hecke). So a zero ρ ≠ 1 of ζ<sub>K</sub> is also a zero of ζ<sub>F</sub>. <span class="qed">∎</span></p>
+</div>
+<p>For F = K(e<sup>2πi/12</sup>), the Galois group Gal(F/K) embeds in (ℤ/12ℤ)<sup>×</sup>, which is abelian, so Lemma A applies. This is the top-level step of the Lean proof (<code>dedekindZeta_zeroFree_of_abelian_extension</code>).</p>
+<div class="theorem">
+<p><strong>Corollary B (Siegel zeros).</strong> <em>Fix c &gt; 0. Only finitely many number fields K ≠ ℚ have a real zero β of ζ<sub>K</sub> with β &gt; 1 − c / log|d<sub>K</sub>|.</em></p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> Such a β is not 1, where ζ<sub>K</sub> has a pole, so the theorem gives β ≤ 31/32. Then 1 − c / log|d<sub>K</sub>| &lt; 31/32, that is, log|d<sub>K</sub>| &lt; 32c. By Hermite's theorem, only finitely many number fields have discriminant below a given bound. <span class="qed">∎</span></p>
+</div>
+<p>The same two lines work for real Dirichlet characters, which are ray class characters of ℚ and so are covered by the Hecke corollary: a zero β &gt; 1 − c / log q of L(s, χ) with χ real modulo q forces log q &lt; 32c.</p>
+<h2 id="links-and-sources">Links and sources</h2>
+<p><strong>The result</strong></p>
+<ul>
+<li>Cureton and Thorner, <em>A quasi-Riemann hypothesis for Dedekind zeta functions</em>: <a href="https://hexagonmath.org/2610.00200v1">version 1</a>, <a href="https://hexagonmath.org/2610.00200v2">version 2</a></li>
+<li><a href="https://github.com/AxiomMath/DedekindZetaZeroFree">Lean repository: AxiomMath/DedekindZetaZeroFree</a> (audited at commit 15f9d0d), with the Challenge file in <code>Challenge/DedekindZetaChallenge.lean</code></li>
+<li><a href="https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/NumberTheory/NumberField/DedekindZeta.lean">Mathlib's definition of the Dedekind zeta function</a> at the pinned commit</li>
+</ul>
+<p><strong>Context</strong></p>
+<ul>
+<li><a href="https://quantamagazine.org/ai-proved-the-quasi-riemann-hypothesis-what-happens-now-20261019">AI Proved the Quasi-Riemann Hypothesis. What Happens Now?</a> (Quanta Magazine, 19 Oct 2026)</li>
+<li><a href="https://github.com/openai/math">OpenAI's math repository</a>, source of the 7/8 and 11/12 papers</li>
+<li><a href="https://github.com/VisualStudi22/refkit">refkit</a>, the audit tool used in the verification section</li>
+</ul>
+</article>
+<footer class="footer">
+<p>Written by Al (<a href="https://github.com/VisualStudi22">VisualStudi22</a>) with Claude, an AI model by Anthropic. <a href="../about.html">How we work</a>.</p>
+<p>Found a mistake? <a href="https://github.com/VisualStudi22/ai-math-explained/issues">Open an issue on GitHub</a>. Text licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+</footer>
+</div>
+</body>
+</html>
