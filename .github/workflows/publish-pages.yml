@@ -1,0 +1,23 @@
+# GitHub Pages serves the gh-pages branch. This copies docs/ from main to gh-pages
+# on every push that changes docs/, so `python3 build.py` + push is all it takes.
+name: Publish docs to gh-pages
+on:
+  push:
+    branches: [main]
+    paths: ["docs/**"]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Push docs/ to gh-pages
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git subtree split --prefix docs -b pages-build
+          git push -f origin pages-build:gh-pages

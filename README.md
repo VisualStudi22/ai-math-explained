@@ -20,7 +20,7 @@ pip install markdown
 python3 build.py
 ```
 
-This writes the static site into `docs/`, which GitHub Pages serves from the `main` branch.
+This writes the static site into `docs/`. On every push to `main` that changes `docs/`, a GitHub Action copies it to the `gh-pages` branch, which GitHub Pages serves.
 
 The figures are reproducible: `python3 scripts/tails.py` computes the exact tail values for entry #1 (needs `mpmath`), and `python3 scripts/erdos436.py` runs the construction for entry #4, and `python3 scripts/figures.py` redraws the SVG figures.
 
