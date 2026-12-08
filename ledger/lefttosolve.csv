@@ -3,7 +3,7 @@ date,problem,kind,chars_before,chars_after,pr,status,entry
 2026-11-30,Erdos436.erdos_436.variants.even_three,shorter proof,3658,1187,162417,pending,erdos-436-even-three
 2026-11-30,Erdos436.erdos_436.variants.two_two,shorter proof,3135,2447,163200,pending,
 2026-11-30,Erdos436.erdos_436.variants.ge_four.R1.H1,shorter proof,1758,1229,163641,"checked, awaiting merge decision",
-2026-11-30,oeis-a166270,shorter proof,8462,3665,164880,"checked, awaiting merge decision",
+2026-11-30,oeis-a166270,shorter proof,8462,3665,164880,accepted,
 2026-11-30,oeis-a165462,shorter proof,8969,3922,164940,pending,
 2026-11-30,oeis-a003625,shorter proof,1399,1200,165548,pending,
 2026-11-30,oeis-a165605,shorter proof,8843,3851,165591,pending,
@@ -13,5 +13,5 @@ date,problem,kind,chars_before,chars_after,pr,status,entry
 2026-11-30,oeis-a165463,shorter proof,5680,3999,167155,pending,
 2026-12-01,oeis-a165460,shorter proof,8656,3789,170625,"checked, awaiting merge decision",
 2026-12-01,oeis-a166271,shorter proof,8470,3667,170634,pending,
-2026-12-01,oeis-a165461,shorter proof,5329,3704,170641,"checked, awaiting merge decision",
+2026-12-01,oeis-a165461,shorter proof,5329,3704,170641,accepted,
 2026-12-01,oeis-a166269,shorter proof,5455,3708,170646,"checked, awaiting merge decision",
